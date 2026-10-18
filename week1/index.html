@@ -40,7 +40,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item in products" :key="item.id">
+                <tr v-for="item in products" v-bind:key="item.id">
                   <td width="150">{{ item.title }}</td>
                   <td width="120">{{ item.origin_price }}</td>
                   <td width="120">{{ item.price }}</td>
@@ -49,7 +49,7 @@
                     <span v-else>未啟用</span>
                   </td>
                   <td width="120">
-                    <button type="button" class="btn btn-primary" @click="tempProduct = item">
+                    <button type="button" class="btn btn-primary" v-on:click="tempProduct = item">
                       查看細節
                     </button>
                   </td>
@@ -62,7 +62,7 @@
             <h2>單一產品細節</h2>
             <template v-if="tempProduct">
               <div class="card mb-3">
-                <img :src="tempProduct.imageUrl" class="card-img-top primary-image" alt="主圖" />
+                <img v-bind:src="tempProduct.imageUrl" class="card-img-top primary-image" alt="主圖" />
                 <div class="card-body">
                   <h5 class="card-title">
                     {{ tempProduct.title }}
@@ -77,8 +77,8 @@
                   </div>
                 </div>
               </div>
-              <template v-for="image in tempProduct.imagesUrl" :key="image">
-                <img :src="image" alt="" class="images m-2" />
+              <template v-for="image in tempProduct.imagesUrl" v-bind:key="image">
+                <img v-bind:src="image" alt="" class="images m-2" />
               </template>
             </template>
             <p v-else class="text-secondary">請選擇一個商品查看</p>
