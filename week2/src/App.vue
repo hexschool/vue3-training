@@ -5,7 +5,7 @@ import axios from 'axios';
 const API_BASE = 'https://ec-course-api.hexschool.io/v2';
 
 // 請自行替換 API_PATH
-const API_PATH = '';
+const API_PATH = 'darrenhsu';
 
 const formData = ref({
   username: '',
@@ -32,7 +32,7 @@ const handleSubmit = async () => {
     const response = await axios.post(`${API_BASE}/admin/signin`, formData.value);
     const { token, expired } = response.data;
     // expires 要放 GMT 格式的日期字串
-    document.cookie = `hexToken=${token}; expires=${new Date(expired).toUTCString()};`;
+    document.cookie = `hexToken=${token}; path=/; expires=${new Date(expired).toUTCString()};`;
     axios.defaults.headers.common.Authorization = token;
     await getData();
     isAuth.value = true;
@@ -117,8 +117,8 @@ onMounted(() => {
             <h5 class="mt-3">更多圖片：</h5>
             <div class="d-flex flex-wrap">
               <img
-                v-for="(url, index) in tempProduct.imagesUrl"
-                v-bind:key="index"
+                v-for="url in tempProduct.imagesUrl"
+                v-bind:key="url"
                 v-bind:src="url"
                 class="images"
                 alt="副圖"
