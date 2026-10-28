@@ -82,6 +82,9 @@ const checkAdmin = async () => {
     await getData();
     isAuth.value = true;
   } catch (error) {
+    // token 已失效：清掉 cookie 與 axios headers，避免下次還拿舊 token 驗證
+    document.cookie = 'hexToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+    delete axios.defaults.headers.common.Authorization;
     console.error(error.response?.data?.message);
   }
 };
@@ -153,42 +156,42 @@ onMounted(() => {
   <div v-if="isAuth">
     <div class="container">
       <div class="text-end mt-4">
-        <button class="btn btn-primary" v-on:click="openModal('new')">建立新的產品</button>
+        <button class="btn btn-primary" @click="openModal('new')">建立新的產品</button>
       </div>
       <table class="table mt-4">
         <thead>
           <tr>
             <th width="120">分類</th>
             <th>產品名稱</th>
-            <th width="120">原價</th>
-            <th width="120">售價</th>
+            <th width="120" class="text-end">原價</th>
+            <th width="120" class="text-end">售價</th>
             <th width="100">是否啟用</th>
             <th width="120">編輯</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="item in products" v-bind:key="item.id">
+          <tr v-for="item in products" :key="item.id">
             <td>{{ item.category }}</td>
             <td>{{ item.title }}</td>
             <td class="text-end">{{ item.origin_price }}</td>
             <td class="text-end">{{ item.price }}</td>
             <td>
               <span v-if="item.is_enabled" class="text-success">啟用</span>
-              <span v-else>未啟用</span>
+              <span v-else class="text-danger">未啟用</span>
             </td>
             <td>
               <div class="btn-group">
                 <button
                   type="button"
                   class="btn btn-outline-primary btn-sm"
-                  v-on:click="openModal('edit', item)"
+                  @click="openModal('edit', item)"
                 >
                   編輯
                 </button>
                 <button
                   type="button"
                   class="btn btn-outline-danger btn-sm"
-                  v-on:click="openModal('delete', item)"
+                  @click="openModal('delete', item)"
                 >
                   刪除
                 </button>
@@ -203,7 +206,7 @@ onMounted(() => {
     <div class="row justify-content-center">
       <h1 class="h3 mb-3 font-weight-normal">請先登入</h1>
       <div class="col-8">
-        <form id="form" class="form-signin" v-on:submit.prevent="handleSubmit">
+        <form id="form" class="form-signin" @submit.prevent="handleSubmit">
           <div class="form-floating mb-3">
             <input
               type="email"
@@ -245,7 +248,7 @@ onMounted(() => {
       <div class="modal-content border-0">
         <div
           class="modal-header text-white"
-          v-bind:class="modalType === 'delete' ? 'bg-danger' : 'bg-dark'"
+          :class="modalType === 'delete' ? 'bg-danger' : 'bg-dark'"
         >
           <h5 id="productModalLabel" class="modal-title">
             <span>{{ modalTitle }}</span>
@@ -276,22 +279,23 @@ onMounted(() => {
                     v-model="tempProduct.imageUrl"
                   />
                 </div>
-                <img class="img-fluid" v-bind:src="tempProduct.imageUrl" alt="" />
+                <img class="img-fluid" :src="tempProduct.imageUrl" alt="" />
               </div>
-              <div v-for="(url, index) in tempProduct.imagesUrl" v-bind:key="url" class="mb-2">
+              <!-- key 不能用 url：輸入時 url 會變，Vue 會重建整個區塊導致輸入框失去焦點 -->
+              <div v-for="(url, index) in tempProduct.imagesUrl" :key="index" class="mb-2">
                 <div class="mb-3">
-                  <label v-bind:for="`imagesUrl${index}`" class="form-label">
+                  <label :for="`imagesUrl${index}`" class="form-label">
                     副圖網址 {{ index + 1 }}
                   </label>
                   <input
-                    v-bind:id="`imagesUrl${index}`"
+                    :id="`imagesUrl${index}`"
                     type="text"
                     class="form-control"
                     placeholder="請輸入圖片連結"
                     v-model="tempProduct.imagesUrl[index]"
                   />
                 </div>
-                <img class="img-fluid" v-bind:src="url" alt="" />
+                <img class="img-fluid" :src="url" alt="" />
               </div>
               <div
                 v-if="
@@ -301,7 +305,7 @@ onMounted(() => {
               >
                 <button
                   class="btn btn-outline-primary btn-sm d-block w-100"
-                  v-on:click="tempProduct.imagesUrl.push('')"
+                  @click="tempProduct.imagesUrl.push('')"
                 >
                   新增圖片
                 </button>
@@ -309,7 +313,7 @@ onMounted(() => {
               <div v-if="tempProduct.imagesUrl.length > 0">
                 <button
                   class="btn btn-outline-danger btn-sm d-block w-100"
-                  v-on:click="tempProduct.imagesUrl.pop()"
+                  @click="tempProduct.imagesUrl.pop()"
                 >
                   刪除圖片
                 </button>
@@ -401,8 +405,8 @@ onMounted(() => {
                     class="form-check-input"
                     type="checkbox"
                     v-model="tempProduct.is_enabled"
-                    v-bind:true-value="1"
-                    v-bind:false-value="0"
+                    :true-value="1"
+                    :false-value="0"
                   />
                   <label class="form-check-label" for="is_enabled">是否啟用</label>
                 </div>
@@ -418,8 +422,8 @@ onMounted(() => {
             v-if="modalType === 'delete'"
             type="button"
             class="btn btn-danger"
-            v-bind:disabled="isSubmitting"
-            v-on:click="delProductData"
+            :disabled="isSubmitting"
+            @click="delProductData"
           >
             刪除
           </button>
@@ -427,8 +431,8 @@ onMounted(() => {
             v-else
             type="button"
             class="btn btn-primary"
-            v-bind:disabled="isSubmitting"
-            v-on:click="updateProductData"
+            :disabled="isSubmitting"
+            @click="updateProductData"
           >
             確認
           </button>
