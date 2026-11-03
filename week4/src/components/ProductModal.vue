@@ -112,6 +112,7 @@ const handleFileChange = async (event) => {
 onMounted(() => {
   productModal = new Modal(productModalRef.value, {
     keyboard: false,
+    backdrop: 'static',
   });
 });
 
