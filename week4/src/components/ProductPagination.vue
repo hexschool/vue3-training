@@ -16,7 +16,7 @@ const changePage = (page) => {
 </script>
 
 <template>
-  <nav aria-label="Page navigation example">
+  <nav aria-label="產品列表分頁">
     <ul class="pagination">
       <li class="page-item" :class="{ disabled: !pagination.has_pre }">
         <a
@@ -34,7 +34,9 @@ const changePage = (page) => {
         class="page-item"
         :class="{ active: page === pagination.current_page }"
       >
-        <span v-if="page === pagination.current_page" class="page-link">{{ page }}</span>
+        <span v-if="page === pagination.current_page" class="page-link" aria-current="page">
+          {{ page }}
+        </span>
         <a v-else class="page-link" href="#" @click.prevent="changePage(page)">{{ page }}</a>
       </li>
       <li class="page-item" :class="{ disabled: !pagination.has_next }">

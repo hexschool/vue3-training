@@ -28,7 +28,8 @@ const modalTitle = computed(() => {
   return '新增產品';
 });
 
-// 送出請求（含上傳圖片）期間為 true，「確認」「刪除」按鈕與檔案欄位停用，避免重複送出
+// 送出請求（含上傳圖片）期間為 true，「確認」「刪除」按鈕與檔案欄位停用，避免重複送出；
+// 關閉按鈕也停用，否則上傳到一半關掉 Modal、再打開別的產品，回傳的網址會寫進那個產品
 const isSubmitting = ref(false);
 
 const productModalRef = useTemplateRef('productModalRef');
@@ -142,6 +143,7 @@ defineExpose({ openModal });
             class="btn-close"
             data-bs-dismiss="modal"
             aria-label="Close"
+            :disabled="isSubmitting"
           ></button>
         </div>
         <div class="modal-body">
@@ -311,7 +313,12 @@ defineExpose({ openModal });
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal"
+            :disabled="isSubmitting"
+          >
             取消
           </button>
           <button
