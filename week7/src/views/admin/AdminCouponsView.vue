@@ -5,6 +5,9 @@ import { API_BASE, API_PATH } from '../../api.js';
 import { toDateString } from '../../utils/date.js';
 import CouponModal from '../../components/CouponModal.vue';
 import BasePagination from '../../components/BasePagination.vue';
+import { useToastStore } from '../../stores/toast.js';
+
+const toastStore = useToastStore();
 
 const coupons = ref([]);
 const pagination = ref({});
@@ -15,6 +18,11 @@ const couponModalRef = useTemplateRef('couponModalRef');
 const getCoupons = async (page = 1) => {
   try {
     const response = await axios.get(`${API_BASE}/api/${API_PATH}/admin/coupons?page=${page}`);
+    // token 失效時 API 仍回 HTTP 200（success 為 false），不會進到 catch，原因同 AdminProductsView
+    if (!response.data.success) {
+      toastStore.pushMessage('danger', `取得優惠券失敗：${response.data.message}`);
+      return;
+    }
     coupons.value = response.data.coupons;
     pagination.value = response.data.pagination;
   } catch (error) {

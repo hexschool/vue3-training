@@ -30,7 +30,7 @@ const handleSubmit = async (values) => {
   <VueLoading :active="isLoading" />
   <div class="container login">
     <div class="row justify-content-center">
-      <h1 class="h3 mb-3 font-weight-normal">請先登入</h1>
+      <h1 class="h3 mb-3 fw-normal">請先登入</h1>
       <div class="col-8">
         <VForm v-slot="{ errors }" class="form-signin" @submit="handleSubmit">
           <div class="form-floating mb-3">

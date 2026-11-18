@@ -10,19 +10,20 @@ const toastStore = useToastStore();
 
 const isLoggingOut = ref(false);
 
-// 登出成功後清掉 cookie 與 axios headers，再回到登入頁
+// 不論登出 API 成功與否，都清掉 cookie 與 axios headers，再回到登入頁：
+// token 已失效時 API 會回 400，若只在成功時清除，使用者會卡在後台登不出去
 const logout = async () => {
   isLoggingOut.value = true;
   try {
     const response = await axios.post(`${API_BASE}/logout`);
+    toastStore.pushMessage('success', response.data.message);
+  } catch (error) {
+    console.error(error.response?.data?.message);
+  } finally {
     document.cookie = 'hexToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
     delete axios.defaults.headers.common.Authorization;
-    toastStore.pushMessage('success', response.data.message);
-    router.push('/login');
-  } catch (error) {
-    toastStore.pushMessage('danger', `登出失敗：${error.response?.data?.message}`);
-  } finally {
     isLoggingOut.value = false;
+    router.push('/login');
   }
 };
 </script>
