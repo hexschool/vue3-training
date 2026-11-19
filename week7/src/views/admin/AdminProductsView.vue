@@ -4,6 +4,9 @@ import axios from 'axios';
 import { API_BASE, API_PATH } from '../../api.js';
 import ProductModal from '../../components/ProductModal.vue';
 import BasePagination from '../../components/BasePagination.vue';
+import { useToastStore } from '../../stores/toast.js';
+
+const toastStore = useToastStore();
 
 const products = ref([]);
 const pagination = ref({});
@@ -14,6 +17,12 @@ const productModalRef = useTemplateRef('productModalRef');
 const getData = async (page = 1) => {
   try {
     const response = await axios.get(`${API_BASE}/api/${API_PATH}/admin/products?page=${page}`);
+    // token 失效時 API 仍回 HTTP 200（success 為 false、沒有 products 與 pagination），不會進到 catch；
+    // 直接賦值會讓 pagination 變成 undefined，分頁元件 render 時出錯，之後連登出都無法換頁
+    if (!response.data.success) {
+      toastStore.pushMessage('danger', `取得產品失敗：${response.data.message}`);
+      return;
+    }
     products.value = response.data.products;
     pagination.value = response.data.pagination;
   } catch (error) {

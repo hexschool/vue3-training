@@ -55,13 +55,13 @@ defineExpose({ openModal, hideModal });
     class="modal fade"
     tabindex="-1"
     role="dialog"
-    aria-labelledby="exampleModalLabel"
+    aria-labelledby="productModalLabel"
     aria-hidden="true"
   >
     <div class="modal-dialog modal-xl" role="document">
       <div class="modal-content border-0">
         <div class="modal-header bg-dark text-white">
-          <h5 id="exampleModalLabel" class="modal-title">
+          <h5 id="productModalLabel" class="modal-title">
             <span>{{ product.title }}</span>
           </h5>
           <button

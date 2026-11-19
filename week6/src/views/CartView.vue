@@ -153,17 +153,16 @@ onMounted(() => {
           </td>
           <td>
             <div class="input-group input-group-sm">
-              <div class="input-group mb-3">
-                <input
-                  min="1"
-                  type="number"
-                  class="form-control"
-                  :value="item.qty"
-                  :disabled="isLoading"
-                  @change="updateCartItem(item, $event)"
-                />
-                <span id="basic-addon2" class="input-group-text">{{ item.product.unit }}</span>
-              </div>
+              <input
+                min="1"
+                type="number"
+                class="form-control"
+                :aria-label="`${item.product.title} 數量`"
+                :value="item.qty"
+                :disabled="isLoading"
+                @change="updateCartItem(item, $event)"
+              />
+              <span class="input-group-text">{{ item.product.unit }}</span>
             </div>
           </td>
           <td class="text-end">{{ item.product.price }}</td>
@@ -211,14 +210,15 @@ onMounted(() => {
         <VField
           id="name"
           v-model="form.user.name"
-          name="姓名"
+          name="name"
+          label="姓名"
           type="text"
           class="form-control"
-          :class="{ 'is-invalid': errors['姓名'] }"
+          :class="{ 'is-invalid': errors['name'] }"
           placeholder="請輸入姓名"
           rules="required"
         />
-        <ErrorMessage name="姓名" class="invalid-feedback" />
+        <ErrorMessage name="name" class="invalid-feedback" />
       </div>
 
       <div class="mb-3">
@@ -226,14 +226,15 @@ onMounted(() => {
         <VField
           id="tel"
           v-model="form.user.tel"
-          name="電話"
+          name="tel"
+          label="電話"
           type="tel"
           class="form-control"
-          :class="{ 'is-invalid': errors['電話'] }"
+          :class="{ 'is-invalid': errors['tel'] }"
           placeholder="請輸入電話"
           rules="required|min:8"
         />
-        <ErrorMessage name="電話" class="invalid-feedback" />
+        <ErrorMessage name="tel" class="invalid-feedback" />
       </div>
 
       <div class="mb-3">
@@ -241,14 +242,15 @@ onMounted(() => {
         <VField
           id="address"
           v-model="form.user.address"
-          name="地址"
+          name="address"
+          label="地址"
           type="text"
           class="form-control"
-          :class="{ 'is-invalid': errors['地址'] }"
+          :class="{ 'is-invalid': errors['address'] }"
           placeholder="請輸入地址"
           rules="required"
         />
-        <ErrorMessage name="地址" class="invalid-feedback" />
+        <ErrorMessage name="address" class="invalid-feedback" />
       </div>
 
       <div class="mb-3">

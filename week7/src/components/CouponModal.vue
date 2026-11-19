@@ -172,6 +172,7 @@ defineExpose({ openModal });
                 id="percent"
                 type="number"
                 min="0"
+                max="100"
                 class="form-control"
                 placeholder="請輸入折扣百分比"
                 v-model="tempCoupon.percent"
